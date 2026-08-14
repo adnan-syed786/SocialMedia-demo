@@ -1,10 +1,15 @@
-const Sidebar = () => {
+const Sidebar = (props) => {
   return (
     <div>
-      <div className="d-flex flex-column flex-shrink-0 p-3 text-bg-dark sidebar"
-        style={{ width: "280px" }}>
+      <div
+        className="d-flex flex-column flex-shrink-0 p-3 text-bg-dark sidebar"
+        style={{ width: "280px" }}
+      >
         {/* Header / Brand */}
-        <a href="/"className="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+        <a
+          href="/"
+          className="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none"
+        >
           <svg
             className="bi pe-none me-2"
             width="40"
@@ -19,8 +24,14 @@ const Sidebar = () => {
 
         {/* Navigation Links */}
         <ul className="nav nav-pills flex-column mb-auto">
-          <li className="nav-item">
-            <a href="#" className="nav-link active" aria-current="page">
+          <li className="nav-item" onClick={()=>{console.log("clicked")
+            props.setSelectedTab("Home")}}>
+            <a
+              href="#"
+              className={`nav-link text-white ${
+                props.selectedTab === "Home" ? "active" : ""
+              }`}
+            >
               <svg
                 className="bi pe-none me-2"
                 width="16"
@@ -32,8 +43,14 @@ const Sidebar = () => {
               Home
             </a>
           </li>
-          <li>
-            <a href="#" className="nav-link text-white">
+          <li onClick={() =>{ 
+          props.setSelectedTab("Create Post")}}>
+            <a
+              href="#"
+              className={`nav-link text-white ${
+                props.selectedTab === "Create Post" ? "active" : ""
+              }`}
+            >
               <svg
                 className="bi pe-none me-2"
                 width="16"
@@ -45,9 +62,9 @@ const Sidebar = () => {
               Create Post
             </a>
           </li>
-          </ul>
-        </div>
+        </ul>
       </div>
+    </div>
   );
 };
 export default Sidebar;
