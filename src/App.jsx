@@ -6,13 +6,14 @@ import Sidebar from "./components/Sidebar";
 import CreatePost from "./components/CreatePost";
 import PostList from "./components/PostList";
 import { useState } from "react";
+import PostListProvider from "./store/Post-List-store";
 
 
 function App() {
 
   const [selectedTab,setSelectedTab]=useState("Home")
   return (
-    <>
+    <PostListProvider>
       <div className="appContainer">
         <Sidebar selectedTab={selectedTab} 
         setSelectedTab={setSelectedTab}
@@ -23,7 +24,7 @@ function App() {
           <Footer />
         </div>
       </div>
-    </>
+    </PostListProvider>
   );
 }
 
