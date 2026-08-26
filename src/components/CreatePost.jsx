@@ -1,5 +1,5 @@
 import { useContext, useRef } from "react";
-import { PostList } from "../store/Post-List-store";
+import { PostList } from "../store/PostListContext";
 
 const CreatePost = () => {
   const { addPost } = useContext(PostList);

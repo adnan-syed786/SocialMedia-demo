@@ -1,10 +1,16 @@
 import React, { useContext } from "react";
-import { AiFillDelete } from "react-icons/ai";update 
-import {PostList} from "../store/Post-List-store";
+import { AiFillDelete } from "react-icons/ai";
+import {PostList} from "../store/PostListContext";
 
 
 const Post = ({ post }) => {
   const { deletePost } = useContext(PostList);
+  const tags = Array.isArray(post.tags) ? post.tags : [];
+  const reactionCount =
+    typeof post.reactions === "object" && post.reactions !== null
+      ? post.reactions.likes
+      : post.reactions;
+
   return (
     <div className="post-card">
       <div className="card" style={{ width: "18rem" }}>
@@ -19,14 +25,14 @@ const Post = ({ post }) => {
           </h5>
           <p className="card-text">{post.body}</p>
           <div className="mb-2">
-            {post.tags.map((tag) => (
+            {tags.map((tag) => (
               <span key={tag} className="badge text-bg-primary me-1">
                 {tag}
               </span>
             ))}
           </div>
           <div className="alert alert-success reactions" role="alert">
-            This post has been reacted by {post.reactions} people.
+            This post has been liked by {reactionCount ?? 0} people.
           </div>
         </div>
       </div>
