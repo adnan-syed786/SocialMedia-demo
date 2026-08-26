@@ -1,6 +1,7 @@
 import React, { useContext } from "react";
 import { AiFillDelete } from "react-icons/ai";
-import {PostList} from "../store/Post-List-store";
+import {
+  PostList} from "../store/Post-List-store";
 
 
 const Post = ({ post }) => {
